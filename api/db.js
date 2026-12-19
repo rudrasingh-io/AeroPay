@@ -5,7 +5,8 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const dataDir = path.join(__dirname, "data");
-const stateFile = path.join(dataDir, "state.json");
+const writableDir = process.env.VERCEL ? "/tmp" : dataDir;
+const stateFile = path.join(writableDir, process.env.VERCEL ? "aeropay-state.json" : "state.json");
 const isTestRun = process.env.NODE_ENV === "test"
   || process.env.npm_lifecycle_event === "test"
   || process.env.npm_command === "test"
@@ -13,8 +14,8 @@ const isTestRun = process.env.NODE_ENV === "test"
   || process.argv.some((arg) => String(arg).includes("node:test"));
 
 function ensureDataDir() {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
+  if (!fs.existsSync(writableDir)) {
+    fs.mkdirSync(writableDir, { recursive: true });
   }
 }
 

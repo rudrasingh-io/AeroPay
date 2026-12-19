@@ -1,6 +1,7 @@
 {
   "name": "aeropay-elite",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "npm --prefix web run dev",
     "dev:web": "npm --prefix web run dev:web",
@@ -8,5 +9,10 @@
     "test:api": "npm --prefix api test",
     "test:web": "npm --prefix web test -- --run",
     "build": "npm --prefix web run build"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "pdfkit": "^0.15.0"
   }
 }

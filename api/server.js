@@ -8,6 +8,10 @@ import { appendEvent, loadState, readSeededFlights, saveState } from "./db.js";
 const app = express();
 const PORT = Number(process.env.PORT || 8080);
 const ORIGIN = process.env.FRONTEND_ORIGIN || "http://localhost:5173";
+const VERCEL_ORIGIN = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null;
+const VERCEL_PROD_ORIGIN = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : null;
 const DEV_ORIGIN_PATTERN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 app.use(cors({
@@ -16,7 +20,12 @@ app.use(cors({
       return callback(null, true);
     }
 
-    if (origin === ORIGIN || DEV_ORIGIN_PATTERN.test(origin)) {
+    if (
+      origin === ORIGIN
+      || (VERCEL_ORIGIN && origin === VERCEL_ORIGIN)
+      || (VERCEL_PROD_ORIGIN && origin === VERCEL_PROD_ORIGIN)
+      || DEV_ORIGIN_PATTERN.test(origin)
+    ) {
       return callback(null, true);
     }
 
